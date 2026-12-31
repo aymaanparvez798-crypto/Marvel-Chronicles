@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARVEL CHRONICLES — Interactive Universe Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Aesthetic Merged Background Layer -->
+  <div class="bg-collage" aria-hidden="true">
+    <div class="bg-tint" id="bgTint"></div>
+    <div class="bg-grid" id="bgGrid"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Top Interactive Navigation -->
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-badge">MARVEL</span>
+      <span class="brand-sub">CHRONICLES</span>
+    </a>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search character, alias, or power..." />
+    </div>
+
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-filter="all">All</button>
+      <button class="pill" data-filter="hero">Heroes</button>
+      <button class="pill" data-filter="villain">Villains</button>
+      <button class="pill" data-filter="antihero">Anti-Heroes</button>
+      <button class="pill" data-filter="cosmic">Cosmic</button>
+    </div>
+  </header>
+
+  <!-- Right Side Scroll Progress Dots -->
+  <aside class="rail" id="progressRail" aria-label="Character navigation"></aside>
+
+  <!-- Hero Intro -->
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Earth-616 &amp; The Multiverse Archive</p>
+      <h1>THE MARVEL UNIVERSE</h1>
+      <p class="hero-desc">
+        Scroll through the defining eras, origins, and legacies of Marvel's greatest icons.
+        Click any character card to open their full interactive dossier.
+      </p>
+      <a href="#timeline" class="cta-btn">Begin Scroll</a>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Scroll-Reveal Character Timeline -->
+    <section class="timeline" id="timeline"></section>
+  </main>
+
+  <!-- Interactive Dossier Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dossier">&times;</button>
+      <div class="modal-header" id="modalHeader">
+        <span class="modal-tag" id="modalAlignment"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-alias" id="modalAlias"></p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stats" id="modalStats"></div>
+        <div class="modal-section">
+          <h3>Origin &amp; History</h3>
+          <p id="modalHistory"></p>
+        </div>
+        <div class="modal-section">
+          <h3>Powers &amp; Abilities</h3>
+          <ul class="tag-list" id="modalPowers"></ul>
+        </div>
+        <div class="modal-section">
+          <h3>Defining Story Arcs</h3>
+          <ul class="arc-list" id="modalArcs"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Marvel Chronicles · Fan-made interactive archive · Built with HTML, CSS &amp; JS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html><script src="script.js"></script>
+<script src="characters-200.js"></script>
